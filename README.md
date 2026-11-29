@@ -52,7 +52,7 @@ These findings support the need for improved equipment tracking, reservation man
 
 | Milestone | Description | Repository |
 | --- | --- | --- |
-| Tableau Dashboard | Rental activity, return status, double-booking errors, and operational trends. | [View Artifacts](lab1-tableau/) |
+| Lab 2 – Tableau Dashboard | Rental activity, return status, double-booking errors, and operational trends. | [View Artifacts](lab1-tableau/) |
 | Lab 3 – Mobile Application | Thunkable prototype providing employees with quick access to rental and equipment information. | [View Artifacts](lab3-mobile-app/) |
 | Lab 7 – Web Application | Three progressive versions of a business process improvement system demonstrating tracking, escalation, workflow integration, and management analytics. | [View Artifacts](lab7-web-app/) |
 | Lab 8 – AI Social Media Assistant | AI-assisted marketing system demonstrating organizational knowledge management, targeted communication, testing, and human oversight. | [View Artifacts](lab8-ai-social-media-assistant/) |
