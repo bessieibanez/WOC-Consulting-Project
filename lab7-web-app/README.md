@@ -37,7 +37,7 @@ Expands the system with:
 
 ## Live Application Demonstrations
 
-All three versions are hosted using GitHub Pages and can be accessed directly without downloading the HTML files.
+All three application versions are hosted through GitHub Pages and can be accessed directly without downloading the HTML files.
 
 | Version | Live Demonstration | Source Code |
 | --- | --- | --- |
@@ -45,7 +45,9 @@ All three versions are hosted using GitHub Pages and can be accessed directly wi
 | Version 2 – Improved Process | [Launch Application](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v2.html) | [View Source](index_v2.html) |
 | Version 3 – Innovative Process | [Launch Application](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v3.html) | [View Source](index_v3.html) |
 
-These educational prototypes demonstrate progressive workflow improvements using simulated data.
+These educational prototypes demonstrate progressive workflow improvements using simulated data. They illustrate how centralized tracking, process automation, and management reporting could support WOC's digital transformation strategy.
+
+The applications are demonstrations rather than production-ready systems.
 
 ## Supporting Evidence
 
