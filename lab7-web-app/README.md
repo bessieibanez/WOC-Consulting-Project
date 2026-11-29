@@ -35,6 +35,18 @@ Expands the system with:
 - Payment verification
 - Management analytics dashboard
 
+## Live Application Demonstrations
+
+All three versions are hosted using GitHub Pages and can be accessed directly without downloading the HTML files.
+
+| Version | Live Demonstration | Source Code |
+| --- | --- | --- |
+| Version 1 – As-Is Process | [Launch Application](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v1.html) | [View Source](index_v1.html) |
+| Version 2 – Improved Process | [Launch Application](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v2.html) | [View Source](index_v2.html) |
+| Version 3 – Innovative Process | [Launch Application](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v3.html) | [View Source](index_v3.html) |
+
+These educational prototypes demonstrate progressive workflow improvements using simulated data.
+
 ## Supporting Evidence
 
 - [Process Improvement Report and Development Evidence](Lab7_Process_Improvement_Evidence.pdf)
