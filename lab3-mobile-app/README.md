@@ -2,21 +2,31 @@
 
 ## Overview
 
-This folder documents the WOC mobile application prototype developed using Thunkable.
+The WOC Look Up mobile application was developed using Thunkable to provide store associates with quick access to rental and equipment information.
 
 ## Mobile App Prototype
 
-[Access the WOC Thunkable Project](https://x.thunkable.com/copy/4e46fa05123f580bc0a1e58164e0acb9)
+- [View WOC Mobile App Project](https://x.thunkable.com/projectPage/6ab06847cd74e70cbc985d0c)
+- [Thunkable Project Share Link](https://x.thunkable.com/copy/4e46fa05123f580bc0a1e58164e0acb9)
+
+Note: The project share link may require a Thunkable account and available project capacity.
 
 ## Artifacts
 
-- [WOC App Screenshots](WOC_App_Screenshots.pdf)
-- Thunkable project share link
+- [WOC App Screenshots and Programming Evidence](WOC_App_Screenshots.pdf)
 
-## Purpose
+## Key Features
 
-The mobile application demonstrates how information systems and mobile technology can support improvements to WOC's rental operations and business processes.
+- Rental ID lookup
+- Equipment type and return status
+- Rental location
+- Checkout date and rental duration
+- Navigation between search and results screens
+
+## Business Purpose
+
+The application reduces the need for store associates to manually search spreadsheets or separate records while assisting customers.
 
 ## Connection to the Final Consulting Project
 
-The prototype demonstrates a potential mobile technology solution that supports the broader WOC rental operations improvement strategy.
+The prototype demonstrates how mobile technology can improve employee access to rental information and operational efficiency. It provides a foundation for future integration of real-time inventory availability, reservations, and equipment repair information.
