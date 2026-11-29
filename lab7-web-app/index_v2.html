@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Overview of the credit union loan and sales-credit correction request process, request tracking, and support contacts.">
+  <title>Credit Union | Correction Center Dashboard (Demo)</title>
+  <!-- Bootstrap provides a responsive grid, navigation, and reusable components. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    /* Demo styling only: replace colors and organization name with approved branding before deployment. */
+    :root { --brand: #173c60; --brand-dark: #102b45; --pale: #edf4f8; --ink: #1c2934; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body { color: var(--ink); font-size: 1rem; line-height: 1.65; }
+    .skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 1200; padding: .6rem 1rem; background: #fff; color: #123b62; }
+    .skip-link:focus { top: .6rem; }
+    .navbar { background: var(--brand-dark); }
+    .navbar-brand { font-weight: 700; letter-spacing: .01em; }
+    .hero { background: linear-gradient(120deg, var(--brand-dark), var(--brand)); color: white; padding: 5.5rem 0; }
+    .hero .lead { max-width: 48rem; }
+    .section-pad { padding: 4.25rem 0; }
+    .section-soft { background: var(--pale); }
+    .eyebrow { font-size: .82rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .step-card { height: 100%; background: white; border: 1px solid #d4e1e9; border-radius: .75rem; padding: 1.5rem; }
+    .step-number { display: inline-flex; align-items: center; justify-content: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; margin-bottom: .8rem; }
+    .info-panel { border-left: .3rem solid var(--brand); background: #fff; padding: 1.4rem; }
+    .btn-brand { background: #fff; border: 2px solid #fff; color: var(--brand-dark); font-weight: 700; }
+    .btn-brand:hover, .btn-brand:focus { background: #eaf2f7; border-color: #eaf2f7; color: var(--brand-dark); }
+    a { text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid #e3a647 !important; outline-offset: 3px; }
+    footer { background: var(--brand-dark); color: #fff; padding: 2.3rem 0; }
+    footer a { color: #fff; }
+    footer a:hover { color: #d5eafa; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    /* VERSION 2: dashboard, alerts and status indicators. Demo colors require brand approval. */
+    .stat-tile { background:#fff; border:1px solid #d0dde7; border-radius:.75rem; padding:1.1rem; height:100%; }
+    .stat-value { font-size:2rem; font-weight:750; line-height:1.2; color:var(--brand-dark); }
+    .dashboard-panel { background:#fff; border:1px solid #d0dde7; border-radius:.75rem; padding:1.25rem; }
+    .table th { white-space:nowrap; }
+    .table td { vertical-align:middle; }
+    .status-chip { display:inline-block; padding:.18rem .55rem; border:1px solid #667580; border-radius:1rem; font-size:.86rem; font-weight:650; color:#253947; background:#f5f7f9; }
+    .status-chip.overdue { border-color:#ad4d25; background:#fff3e9; color:#843a1d; }
+    .status-chip.resolved { border-color:#256a52; background:#ebf8f2; color:#18533e; }
+    .status-chip.pending { border-color:#916b1b; background:#fff7db; color:#674c0a; }
+    .alert-row { border-left:4px solid #a84523; background:#fff8f4; padding:.85rem 1rem; border-radius:.25rem; margin-bottom:.7rem; }
+    .history { border-left:2px solid #bccdd7; padding-left:1.1rem; }
+    .history li { margin-bottom:.75rem; }
+    .small-muted { color:#435566; }
+    @media (max-width: 576px) { .dashboard-panel { padding:.9rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Primary navigation: all links point to sections on this single page. -->
+  <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">CU | Correction Center</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero: explains the business purpose without suggesting this demo is a live system. -->
+    <header class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow mb-2">Lending Operations • Sales Reporting • Accounting</p>
+        <h1 class="display-5 fw-bold mb-3">Loan &amp; Sales Credit Correction Requests</h1>
+        <p class="lead mb-4">An overview of the loan and sales-credit correction process, now with a demonstration of searchable status tracking and follow-up escalation.</p>
+        <a href="#about" class="btn btn-brand btn-lg me-2 mb-2">How the process works</a>
+        <a href="#updates" class="btn btn-outline-light btn-lg mb-2">Current information</a>
+        <a href="#dashboard" class="btn btn-brand btn-lg mb-2">Explore demo dashboard</a>
+      </div>
+    </header>
+
+    <!-- About section: explains participating teams and why corrections matter. -->
+    <section class="section-pad" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-7">
+            <p class="eyebrow text-secondary mb-2">About the process</p>
+            <h2 id="about-heading" class="mb-3">Supporting accurate commission reporting</h2>
+            <p>Loan officers and branch staff may identify loans, referrals, or sales credits that are missing, assigned incorrectly, or otherwise inconsistent with reporting records. A correction request gives the appropriate teams a way to review and adjust eligible records.</p>
+            <p>Branch managers and market managers may help review or route requests. Lending operations and sales reporting teams investigate the credit or reporting issue, while accounting uses the applicable finalized reporting information to process commission payouts.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="info-panel shadow-sm rounded-end">
+              <h3 class="h5">Who uses this process?</h3>
+              <ul class="mb-0">
+                <li>Loan officers and branch employees</li>
+                <li>Branch and market managers</li>
+                <li>Lending operations specialists</li>
+                <li>Sales reporting analysts</li>
+                <li>Accounting personnel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current-state workflow: describes existing manual handoffs, not proposed enhancements. -->
+    <section class="section-pad section-soft" aria-labelledby="workflow-heading">
+      <div class="container">
+        <h2 id="workflow-heading" class="mb-2">How a correction moves through the process</h2>
+        <p class="mb-4">The basic workflow depends on an assigned reference number and department-to-department review.</p>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+          <div class="col"><article class="step-card"><span class="step-number" aria-hidden="true">1</span><h3 class="h5">Submit</h3><p class="mb-0">An employee identifies a discrepancy and submits a correction request through the existing internal request channel.</p></article></div>
+          <div class="col"><article class="step-card"><span class="step-number" aria-hidden="true">2</span><h3 class="h5">Reference</h3><p class="mb-0">The system assigns a tracking number that can be used when contacting the team about the request.</p></article></div>
+          <div class="col"><article class="step-card"><span class="step-number" aria-hidden="true">3</span><h3 class="h5">Review</h3><p class="mb-0">Managers and relevant operations or reporting teams review the issue and make applicable corrections.</p></article></div>
+          <div class="col"><article class="step-card"><span class="step-number" aria-hidden="true">4</span><h3 class="h5">Commission processing</h3><p class="mb-0">Accounting processes payments based on the available commission reporting; earlier discrepancies may require separate follow-up.</p></article></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERSION 2 / IMPROVEMENT 1: searchable dashboard with role accountability and full request history. -->
+    <section class="section-pad section-soft" id="dashboard" aria-labelledby="dashboard-heading">
+      <div class="container">
+        <p class="eyebrow text-secondary mb-2">Version 2 • Improvement 1</p>
+        <h2 id="dashboard-heading">Interactive request-status dashboard</h2>
+        <p class="mb-2">Search and filter simulated correction requests, review their assigned departments, and inspect outstanding actions and chronological resolution history.</p>
+        <p class="small-muted"><strong>Demonstration only:</strong> All request numbers, dates, assignments, deadlines, and events are fictional. Nothing is transmitted or connected to credit union systems. Do not enter actual financial, employee, or member data.</p>
+        <div class="row g-3 my-3" aria-label="Request summary">
+          <div class="col-6 col-lg-3"><div class="stat-tile"><div class="small-muted">Total requests</div><div id="totalCount" class="stat-value">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="stat-tile"><div class="small-muted">Open requests</div><div id="openCount" class="stat-value">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="stat-tile"><div class="small-muted">Overdue actions</div><div id="overdueCount" class="stat-value">0</div></div></div>
+          <div class="col-6 col-lg-3"><div class="stat-tile"><div class="small-muted">Resolved / paid</div><div id="resolvedCount" class="stat-value">0</div></div></div>
+        </div>
+        <div class="dashboard-panel mb-4">
+          <h3 class="h5">Find a correction request</h3>
+          <div class="row g-3 mb-3">
+            <div class="col-md-5"><label for="requestSearch" class="form-label">Search by request number, issue, or department</label><input id="requestSearch" type="search" class="form-control" placeholder="Example: CR-1002 or Accounting"></div>
+            <div class="col-md-3"><label for="statusFilter" class="form-label">Status</label><select id="statusFilter" class="form-select"><option value="all">All statuses</option><option value="open">All unresolved</option><option value="Pending approval">Pending approval</option><option value="Under review">Under review</option><option value="Ready for payment">Ready for payment</option><option value="Resolved / paid">Resolved / paid</option></select></div>
+            <div class="col-md-3"><label for="departmentFilter" class="form-label">Assigned department</label><select id="departmentFilter" class="form-select"><option value="all">All departments</option><option>Branch Management</option><option>Market Management</option><option>Lending Operations</option><option>Sales Reporting</option><option>Accounting</option></select></div>
+            <div class="col-md-1 d-flex align-items-end"><button type="button" id="clearFilters" class="btn btn-outline-secondary w-100">Clear</button></div>
+          </div>
+          <p id="resultCount" class="small-muted" role="status" aria-live="polite"></p>
+          <div class="table-responsive"><table class="table table-striped table-hover align-middle"><caption class="visually-hidden">Fictional requests, with searchable statuses and details</caption><thead><tr><th scope="col">Request #</th><th scope="col">Submitted</th><th scope="col">Assigned department</th><th scope="col">Status</th><th scope="col">Pending action</th><th scope="col">Due date</th><th scope="col">Details</th></tr></thead><tbody id="requestRows"></tbody></table></div>
+          <p id="noResults" class="mb-0" hidden>No requests match these filters.</p>
+        </div>
+        <!-- VERSION 2 / IMPROVEMENT 2: deadline-based simulated reminders, escalations and backup assignments. -->
+        <div class="row g-4">
+          <div class="col-lg-7"><div class="dashboard-panel h-100"><p class="eyebrow text-secondary mb-2">Version 2 • Improvement 2</p><h3 class="h4">Follow-up &amp; escalation center</h3><p>Illustrative rule: unresolved requests become overdue after their assigned action deadline. Overdue items trigger an on-screen reminder; unavailable managers can be routed to a designated backup.</p><div class="d-flex flex-wrap gap-2 mb-3"><button class="btn btn-primary" id="runCheck" type="button">Run deadline check</button><button class="btn btn-outline-secondary" id="resetDemo" type="button">Reset demo</button></div><div id="alertList" role="status" aria-live="polite"></div></div></div>
+          <div class="col-lg-5"><div class="dashboard-panel h-100"><h3 class="h4">Manager availability</h3><p class="small-muted">Change availability to test simulated backup routing. The reassignment is recorded in the selected request's history.</p><div class="mb-3"><label for="managerSelect" class="form-label">Manager</label><select id="managerSelect" class="form-select"><option value="Branch Manager">Branch Manager</option><option value="Market Manager">Market Manager</option></select></div><div class="mb-3"><label for="availabilitySelect" class="form-label">Availability</label><select id="availabilitySelect" class="form-select"><option value="available">Available</option><option value="unavailable">Unavailable / out of office</option></select></div><button type="button" id="updateAvailability" class="btn btn-outline-primary">Update availability &amp; route</button><p id="availabilityResult" class="mt-3 mb-0" role="status" aria-live="polite"></p><hr><p class="mb-1"><strong>Illustrative backup rule:</strong></p><p class="small mb-0">Branch Manager unavailable → Market Management. Market Manager unavailable → Lending Operations escalation queue. Routing is simulated; no messages are actually sent.</p></div></div>
+        </div>
+        <div class="dashboard-panel mt-4"><h3 class="h5">Why these improvements matter</h3><p><strong>Dashboard:</strong> searchable ownership, status, pending action, and history help employees identify unresolved requests without repeatedly asking multiple departments for updates.</p><p class="mb-0"><strong>Automated follow-up demonstration:</strong> visible overdue notices, reviewer reminders, and alternate manager routing reduce the risk of forgotten requests and stalled approvals. A real implementation would require approved authentication, permissions, integration, and notification delivery.</p></div>
+      </div>
+    </section>
+
+    <!-- Detail dialog: accessible Bootstrap modal displaying status and resolution history. -->
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title h5" id="detailsTitle">Request details</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body" id="detailsBody"></div><div class="modal-footer"><button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Close</button></div></div></div></div>
+
+    <!-- Original Draft 1 current-information section retained as a description of the legacy process. -->
+    <section class="section-pad" id="updates" aria-labelledby="updates-heading">
+      <div class="container">
+        <p class="eyebrow text-secondary mb-2">Current information</p>
+        <h2 id="updates-heading" class="mb-3">Legacy process: request tracking and follow-up</h2>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="accordion" id="updatesAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingOne"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">Tracking numbers are available</button></h3>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#updatesAccordion"><div class="accordion-body">Keep the tracking number provided after submitting your request. It helps staff locate the request during manual follow-up, but does not guarantee detailed progress updates.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingTwo"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">Updates may require direct contact</button></h3>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#updatesAccordion"><div class="accordion-body">The original process does not provide reliable automated reminders or detailed status notifications. Employees may need to contact their manager or the responsible team for progress.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header" id="headingThree"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">Delays and past payments require follow-up</button></h3>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#updatesAccordion"><div class="accordion-body">Manager unavailability or unclear routing can delay a request. Historical commission corrections and any related back pay are not fully visible in the basic tracking process and may need separate verification.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <aside class="p-4 rounded-3 section-soft h-100" aria-labelledby="next-heading">
+              <h3 id="next-heading" class="h5">Need an update on a request?</h3>
+              <p>Use your organization's approved internal request portal to locate or reference a submission. If you need more detail, contact your manager or the responsible lending operations or sales reporting team.</p>
+              <p class="small mb-3"><strong>Have ready:</strong> your tracking number, submission date, and a brief description of the discrepancy. Do not enter member information on this demonstration page.</p>
+              <a class="btn btn-primary" href="#contact">View contact guidance</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section: provides role-based guidance without inventing email addresses. -->
+    <section class="section-pad section-soft" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading" class="mb-3">Contact and support</h2>
+        <p class="mb-4">For questions about a pending request, use approved internal communication channels. The appropriate point of contact depends on the issue.</p>
+        <div class="row g-3">
+          <div class="col-md-4"><div class="step-card"><h3 class="h5">Branch or market management</h3><p class="mb-0">Initial review, request routing, and follow-up when approvals are delayed.</p></div></div>
+          <div class="col-md-4"><div class="step-card"><h3 class="h5">Lending operations &amp; sales reporting</h3><p class="mb-0">Investigation of loan assignment, sales credit, and reporting discrepancies.</p></div></div>
+          <div class="col-md-4"><div class="step-card"><h3 class="h5">Accounting</h3><p class="mb-0">Questions about commission processing after a reporting correction has been confirmed.</p></div></div>
+        </div>
+        <p class="small mt-4 mb-0">This website combines the Draft 1 current-state overview with Version 2 simulated enhancements; it is not an authenticated request portal. It does not submit, retrieve, or update actual employee or member records.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: navigation and responsible-use information. -->
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <div><strong>CU | Correction Center</strong><div class="small">Internal process overview • Demonstration website</div></div>
+      <div><a href="#home">Home</a><span aria-hidden="true"> · </span><a href="#about">About the process</a><span aria-hidden="true"> · </span><a href="#dashboard">Demo dashboard</a><span aria-hidden="true"> · </span><a href="#contact">Support contacts</a></div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap's JavaScript bundle enables the mobile menu and accordion. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <!-- VERSION 2: Local-only simulation. No network calls, persistent storage, or sensitive data. -->
+  <script>
+  'use strict';
+  const DAY = 86400000;
+  const now = new Date(); now.setHours(12,0,0,0);
+  const dateOffset = days => { const d = new Date(now.getTime() + days*DAY); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const template = [
+    {id:'CR-1001',submitted:-14,department:'Branch Management',status:'Pending approval',action:'Manager approval of corrected loan credit',due:-5,issue:'Missing loan officer attribution',owner:'Branch Manager',history:[[-14,'Request submitted and tracking number issued'],[-12,'Sent to Branch Management for approval']]},
+    {id:'CR-1002',submitted:-9,department:'Sales Reporting',status:'Under review',action:'Verify sales attribution in monthly report',due:-2,issue:'Incorrect referral credit assignment',owner:'Sales Reporting Analyst',history:[[-9,'Request submitted and tracking number issued'],[-7,'Management approved investigation'],[-5,'Assigned to Sales Reporting']]},
+    {id:'CR-1003',submitted:-7,department:'Accounting',status:'Ready for payment',action:'Confirm next commission payment and prior-period adjustment',due:2,issue:'Historical commission payment reconciliation',owner:'Accounting Specialist',history:[[-7,'Request submitted'],[-5,'Lending Operations corrected loan record'],[-2,'Sales Reporting confirmed corrected commission amount']]},
+    {id:'CR-1004',submitted:-20,department:'Accounting',status:'Resolved / paid',action:'No action pending; payment confirmed',due:-8,issue:'Commission adjustment for prior pay period',owner:'Accounting Specialist',history:[[-20,'Request submitted'],[-17,'Manager approved correction'],[-12,'Sales Reporting updated credit allocation'],[-8,'Accounting marked commission adjustment paid']]},
+    {id:'CR-1005',submitted:-4,department:'Market Management',status:'Pending approval',action:'Market manager review of duplicate credit',due:1,issue:'Duplicate sales credit review',owner:'Market Manager',history:[[-4,'Request submitted'],[-3,'Escalated to Market Management for review']]},
+    {id:'CR-1006',submitted:-11,department:'Lending Operations',status:'Under review',action:'Correct loan booking data and confirm with reporting',due:-1,issue:'Loan booked under wrong originating branch',owner:'Lending Operations Specialist',history:[[-11,'Request submitted'],[-9,'Branch manager authorized review'],[-6,'Assigned to Lending Operations']]}
+  ];
+  let requests = [];
+  let availability = {'Branch Manager':'available','Market Manager':'available'};
+  const $ = id => document.getElementById(id);
+  const clean = x => String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const isOpen = r => r.status !== 'Resolved / paid';
+  const overdue = r => isOpen(r) && r.due < dateOffset(0);
+  const appendHistory = (r,message) => { if (!r.history.some(h=>h[1] === message)) r.history.push([dateOffset(0),message]); };
+  function resetData() {
+    requests=template.map(r=>({...r,submitted:dateOffset(r.submitted),due:dateOffset(r.due),history:r.history.map(h=>[dateOffset(h[0]),h[1]])}));
+    availability={'Branch Manager':'available','Market Manager':'available'};
+    $('requestSearch').value='';$('statusFilter').value='all';$('departmentFilter').value='all';
+    $('managerSelect').value='Branch Manager';$('availabilitySelect').value='available';$('availabilityResult').textContent='Demo restored to original example data.';
+    render();
+  }
+  function applyRouting() {
+    requests.filter(isOpen).forEach(r=>{
+      if(r.owner==='Branch Manager' && availability['Branch Manager']==='unavailable') {
+        r.owner='Market Manager';r.department='Market Management';
+        appendHistory(r,'Simulated backup routing: Branch Manager unavailable; assigned to Market Manager');
+      }
+      if(r.owner==='Market Manager' && availability['Market Manager']==='unavailable') {
+        r.owner='Lending Operations Escalation Queue';r.department='Lending Operations';
+        appendHistory(r,'Simulated escalation: Market Manager unavailable; assigned to Lending Operations escalation queue');
+      }
+    });
+  }
+  function render() {
+    $('totalCount').textContent=requests.length;
+    $('openCount').textContent=requests.filter(isOpen).length;
+    $('overdueCount').textContent=requests.filter(overdue).length;
+    $('resolvedCount').textContent=requests.filter(r=>!isOpen(r)).length;
+    const q=$('requestSearch').value.trim().toLowerCase(), status=$('statusFilter').value, dept=$('departmentFilter').value;
+    const filtered=requests.filter(r=>(!q || [r.id,r.issue,r.department,r.owner,r.action].join(' ').toLowerCase().includes(q)) && (status==='all'||(status==='open'&&isOpen(r))||r.status===status) && (dept==='all'||r.department===dept));
+    $('requestRows').innerHTML=filtered.map(r=>`<tr><th scope="row">${clean(r.id)}</th><td>${clean(r.submitted)}</td><td>${clean(r.department)}</td><td><span class="status-chip ${overdue(r)?'overdue':!isOpen(r)?'resolved':'pending'}">${overdue(r)?'Overdue • ':''}${clean(r.status)}</span></td><td>${clean(r.action)}</td><td>${clean(r.due)}</td><td><button type="button" class="btn btn-sm btn-outline-primary" data-detail="${clean(r.id)}" aria-label="View details for ${clean(r.id)}">View details</button></td></tr>`).join('');
+    $('resultCount').textContent=`Showing ${filtered.length} of ${requests.length} requests.`;
+    $('noResults').hidden=filtered.length!==0;
+    $('alertList').innerHTML=requests.filter(overdue).map(r=>`<div class="alert-row"><strong>Overdue: ${clean(r.id)}</strong> · ${clean(r.department)}<div>Reminder to ${clean(r.owner)}: ${clean(r.action)} (due ${clean(r.due)}).</div><button type="button" class="btn btn-sm btn-outline-dark mt-2" data-remind="${clean(r.id)}">Log simulated reminder</button></div>`).join('') || '<p class="mb-0">No overdue requests in the current demo.</p>';
+  }
+  function openDetails(id) {
+    const r=requests.find(x=>x.id===id);if(!r)return;
+    $('detailsTitle').textContent=`Request ${r.id}`;
+    $('detailsBody').innerHTML=`<dl class="row"><dt class="col-sm-4">Issue</dt><dd class="col-sm-8">${clean(r.issue)}</dd><dt class="col-sm-4">Submitted</dt><dd class="col-sm-8">${clean(r.submitted)}</dd><dt class="col-sm-4">Assigned department</dt><dd class="col-sm-8">${clean(r.department)}</dd><dt class="col-sm-4">Assigned reviewer</dt><dd class="col-sm-8">${clean(r.owner)}</dd><dt class="col-sm-4">Current status</dt><dd class="col-sm-8">${clean(r.status)}${overdue(r)?' (overdue)':''}</dd><dt class="col-sm-4">Pending action</dt><dd class="col-sm-8">${clean(r.action)}</dd><dt class="col-sm-4">Action deadline</dt><dd class="col-sm-8">${clean(r.due)}</dd></dl><h3 class="h6">Resolution and action history</h3><ol class="history">${r.history.map(h=>`<li><strong>${clean(h[0])}</strong> — ${clean(h[1])}</li>`).join('')}</ol><p class="small-muted">History is illustrative and only changes during this browser session.</p>`;
+    bootstrap.Modal.getOrCreateInstance($('detailsModal')).show();
+  }
+  ['requestSearch','statusFilter','departmentFilter'].forEach(id=>$(id).addEventListener(id==='requestSearch'?'input':'change',render));
+  $('requestRows').addEventListener('click',e=>{const b=e.target.closest('[data-detail]');if(b)openDetails(b.dataset.detail);});
+  $('alertList').addEventListener('click',e=>{const b=e.target.closest('[data-remind]');if(!b)return;const r=requests.find(x=>x.id===b.dataset.remind);if(r){appendHistory(r,`Simulated reminder logged for ${r.owner} (no message sent)`);render();openDetails(r.id);}});
+  $('clearFilters').addEventListener('click',()=>{$('requestSearch').value='';$('statusFilter').value='all';$('departmentFilter').value='all';render();});
+  $('runCheck').addEventListener('click',()=>{requests.filter(overdue).forEach(r=>appendHistory(r,'Simulated deadline check flagged overdue action'));render();$('availabilityResult').textContent=`Deadline check complete: ${requests.filter(overdue).length} overdue item(s) flagged. No external notifications sent.`;});
+  $('managerSelect').addEventListener('change',()=>{$('availabilitySelect').value=availability[$('managerSelect').value];});
+  $('updateAvailability').addEventListener('click',()=>{const manager=$('managerSelect').value,value=$('availabilitySelect').value;availability[manager]=value;applyRouting();$('availabilityResult').textContent=`${manager} marked ${value}. Backup routing applied to eligible active requests, if any.`;render();});
+  $('resetDemo').addEventListener('click',resetData);
+  resetData();
+  </script>
+</body>
+</html>
