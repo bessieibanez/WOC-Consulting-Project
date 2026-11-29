@@ -7,13 +7,35 @@ This repository documents the development of an information systems consulting r
 
 ## Project Track
 
-Rental Operations and Inventory Management
+**Track A: Digital Transformation**
+
+### Consulting Question
+
+How should WOC redesign fragmented workflows and select a practical digital solution to improve operations?
+
+### Primary Perspective
+
+Process improvement, technology evaluation, systems integration, and implementation.
+
+### Project Focus
+
+Improving equipment rental operations, inventory visibility, reservation accuracy, repair coordination, and employee access to operational information through integrated information systems.
 
 ## Business Problem
 
-WOC faces operational challenges involving equipment double-booking, damaged equipment rentals, return status tracking, and employee access to rental information.
+Wasatch Outfitters Collective (WOC) is a fictional outdoor recreation and retail company operating three locations: Downtown Salt Lake City, Sandy, and Park City.
 
-These challenges create opportunities to improve inventory visibility, information accuracy, workflow coordination, and customer service through integrated information systems.
+Although the company has experienced rapid growth, its internal technology, financial systems, and business processes have not kept pace.
+
+Store managers currently coordinate equipment rentals and repairs using disconnected spreadsheets. This fragmented approach contributes to:
+
+- Equipment double-booking
+- Equipment being rented while damaged
+- Limited inventory and equipment status visibility
+- Inefficient communication between employees and locations
+- Manual processes and inconsistent workflow coordination
+
+The consulting objective is to recommend a practical, affordable, and integrated digital solution that improves operational efficiency while accounting for WOC's limited IT resources.
 
 ## Data-Driven Findings
 
@@ -66,15 +88,39 @@ These projects demonstrate transferable information systems concepts and technic
 
 ## Implementation Strategy
 
-A phased implementation approach is recommended:
+A phased, affordable digital transformation is recommended over a six-to-twelve-month implementation period.
 
-1. Establish operational baselines and identify priority process weaknesses.
-2. Improve rental and inventory data management.
-3. Pilot mobile access and centralized workflow improvements.
-4. Evaluate AI classification and marketing automation.
-5. Measure performance and refine the systems before expanding.
+### Phase 1 – Assessment and Planning (Months 1–2)
 
-A hybrid staffing approach would allow WOC to maintain internal control over organizational data, project oversight, and quality assurance while accessing specialized external technical expertise.
+- Document existing workflows and operational challenges.
+- Establish baseline performance measures.
+- Evaluate affordable technology solutions.
+- Identify data integration and security requirements.
+
+### Phase 2 – Core System Implementation (Months 3–5)
+
+- Centralize equipment, rental, and repair records.
+- Introduce reservation conflict detection.
+- Implement equipment condition and availability tracking.
+- Establish role-based access controls.
+
+### Phase 3 – Pilot and Integration (Months 6–8)
+
+- Pilot the improved system at the Sandy location.
+- Introduce mobile access for store associates.
+- Test automated notifications and escalation procedures.
+- Collect employee feedback and measure operational improvements.
+
+### Phase 4 – Expansion and Optimization (Months 9–12)
+
+- Expand successful improvements to Downtown SLC and Park City.
+- Evaluate AI-assisted equipment classification.
+- Consider additional automation opportunities.
+- Monitor performance, costs, security, and employee adoption.
+
+A hybrid staffing approach is recommended to balance WOC's limited internal IT resources with specialized external technical expertise.
+
+The implementation should prioritize affordable, practical solutions rather than a costly enterprise-wide transformation.
 
 ## Proposed Performance Measures
 
@@ -105,11 +151,15 @@ The prototypes contained in this repository are educational demonstrations and a
 
 ## Executive Recommendation
 
-WOC should prioritize improvements to rental operations and inventory visibility before pursuing more advanced automation.
+WOC should adopt a centralized rental and inventory management solution that integrates equipment availability, reservations, repair status, and employee access to operational information.
 
-A phased implementation supported by measurable performance indicators, human oversight, and appropriate governance controls would allow the organization to evaluate technology investments while managing costs and operational risks.
+Implementation should begin with a limited pilot at the Sandy location, where the Tableau dashboard identifies a concentration of double-booking errors.
 
-The proposed strategy emphasizes solving business problems through information systems rather than implementing technology for its own sake.
+Mobile access, automated notifications, and workflow controls should be introduced to improve operational visibility and accountability.
+
+Advanced capabilities, including AI-assisted equipment classification and marketing automation, should be evaluated after the core operational processes have been stabilized.
+
+The recommended approach emphasizes affordability, measurable business improvements, systems integration, human oversight, and a realistic six-to-twelve-month implementation timeline.
 
 ## Repository Documentation
 
