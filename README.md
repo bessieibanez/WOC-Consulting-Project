@@ -58,6 +58,16 @@ These findings support the need for improved equipment tracking, reservation man
 | Lab 8 – AI Social Media Assistant | AI-assisted marketing system demonstrating organizational knowledge management, targeted communication, testing, and human oversight. | [View Artifacts](lab8-ai-social-media-assistant/) |
 | Lab 10 – AI and Outsourcing | Sporting goods image classification prototype, implementation planning, contractor evaluation, and hybrid staffing strategy. | [View Artifacts](lab10-ai-outsourcing/) |
 
+## Interactive Prototype Demonstrations
+
+- [Web Application – Version 1: As-Is Process](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v1.html)
+- [Web Application – Version 2: Improved Process](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v2.html)
+- [Web Application – Version 3: Innovative Process](https://bessieibanez.github.io/WOC-Consulting-Project/lab7-web-app/index_v3.html)
+- [AI Equipment Classification Model](https://teachablemachine.withgoogle.com/models/9IJNNixpH/)
+- [WOC Mobile Application Project](https://x.thunkable.com/projectPage/6ab06847cd74e70cbc985d0c)
+
+These prototypes provide practical demonstrations of information systems capabilities and their potential applications to WOC's digital transformation.
+
 ## Proposed Business Solutions
 
 ### 1. Centralized Rental and Inventory Management
