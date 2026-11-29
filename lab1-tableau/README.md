@@ -1,4 +1,4 @@
-# Tableau – WOC Dashboard
+# Lab 2 – Tableau WOC Dashboard
 
 This folder contains the Tableau dashboard and supporting visualizations developed for the WOC consulting project.
 
